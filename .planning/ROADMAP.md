@@ -1,249 +1,251 @@
-# TodaLaPlata v1 Roadmap
+# TodaLaPlata v1 Hoja de Ruta
 
-**Status:** Approved
-**Last Updated:** 2026-04-06
-**Granularity:** Fine (9 phases)
-**Coverage:** 57/57 v1 requirements mapped
-
----
-
-## Phases
-
-- [ ] **Phase 1: Supabase Auth Setup** - Multi-user authentication foundation with email verification and password reset
-- [ ] **Phase 2: Protected Routes & User Isolation** - Secure routing, RLS policies, and per-user data isolation
-- [ ] **Phase 3: Account Management CRUD** - Create, read, edit, delete bank accounts with balance tracking
-- [ ] **Phase 4: Category Management CRUD** - Custom income/expense categories with seed data support
-- [ ] **Phase 5: Transaction CRUD & Edit** - Create, read, edit, delete transactions with automatic currency assignment
-- [ ] **Phase 6: Form Validation & Error Handling** - Inline validation, error messages, and user feedback throughout app
-- [ ] **Phase 7: Search, Filter & Sort Transactions** - Advanced transaction discovery and ordering
-- [ ] **Phase 8: Dashboard Refinements** - Dashboard metrics, monthly charts, and balance reporting
-- [ ] **Phase 9: Multi-Currency Display & Performance** - Currency formatting, UX improvements, and optimization
+**Estado:** Aprobado
+**Última Actualización:** 2026-04-06
+**Granularidad:** Fina (9 fases)
+**Cobertura:** 57/57 requisitos v1 mapeados
 
 ---
 
-## Phase Details
+## Fases
 
-### Phase 1: Supabase Auth Setup
-**Goal**: Users can securely register, log in, and manage password recovery via email
-
-**Depends on**: None (foundation)
-
-**Requirements**: AUTH-01, AUTH-02, AUTH-03, AUTH-04
-
-**Success Criteria** (what must be TRUE):
-1. User can register with email and password (validates format and strength)
-2. User receives confirmation email after registration
-3. User can reset forgotten password via email link
-4. User can log in with email/password after registration
-
-**Plans**: TBD
+- [ ] **Fase 1: Configuración de Supabase Auth** - Base de autenticación multi-usuario con verificación de email y recuperación de contraseña
+- [ ] **Fase 2: Rutas Protegidas y Aislamiento de Usuario** - Enrutamiento seguro, políticas RLS y aislamiento de datos por usuario
+- [ ] **Fase 3: CRUD de Gestión de Cuentas** - Crear, leer, editar y eliminar cuentas bancarias con seguimiento de saldo
+- [ ] **Fase 4: CRUD de Gestión de Categorías** - Categorías personalizadas de ingreso/gasto con soporte de seed data
+- [ ] **Fase 5: CRUD de Transacciones y Edición** - Crear, leer, editar y eliminar transacciones con asignación automática de moneda
+- [ ] **Fase 6: Validación de Formularios y Manejo de Errores** - Validación inline, mensajes de error y retroalimentación al usuario en toda la app
+- [ ] **Fase 7: Búsqueda, Filtro y Ordenamiento de Transacciones** - Descubrimiento avanzado y ordenamiento de transacciones
+- [ ] **Fase 8: Mejoras al Dashboard** - Métricas del dashboard, gráficos mensuales y reportes de saldo
+- [ ] **Fase 9: Visualización Multi-Moneda y Rendimiento** - Formateo de moneda, mejoras de UX y optimización
 
 ---
 
-### Phase 2: Protected Routes & User Isolation
-**Goal**: User sessions persist securely, routes protect authenticated content, and users see only their own data
+## Detalle de Fases
 
-**Depends on**: Phase 1
+### Fase 1: Configuración de Supabase Auth
+**Objetivo**: Los usuarios pueden registrarse, iniciar sesión y recuperar contraseña de forma segura por email
 
-**Requirements**: AUTH-05, AUTH-06, AUTH-07, AUTH-08, ACCT-05
+**Depende de**: Ninguna (base)
 
-**Success Criteria** (what must be TRUE):
-1. User remains logged in after browser refresh
-2. User can log out from any page and is redirected to login
-3. Unauthenticated user cannot access app pages (all routes protected)
-4. User A cannot see User B's accounts, transactions, or categories (RLS enforced)
-5. Supabase RLS policies are active for all tables (accounts, categories, transactions)
+**Requisitos**: AUTH-01, AUTH-02, AUTH-03, AUTH-04
 
-**Plans**: TBD
-**UI hint**: yes
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. El usuario puede registrarse con email y contraseña (valida formato y fortaleza)
+2. El usuario recibe email de confirmación tras el registro
+3. El usuario puede resetear contraseña olvidada mediante link de email
+4. El usuario puede iniciar sesión con email/contraseña después del registro
 
----
-
-### Phase 3: Account Management CRUD
-**Goal**: Users can create, view, edit, and delete their bank accounts with currency and balance tracking
-
-**Depends on**: Phase 2
-
-**Requirements**: ACCT-01, ACCT-02, ACCT-03, ACCT-04, ACCT-06
-
-**Success Criteria** (what must be TRUE):
-1. User can create account with name, type, currency (CLP/USD), and initial balance
-2. User can view list of all accounts with current balance and type
-3. User can edit account name and type
-4. User can delete empty account (no error if no transactions)
-5. User cannot delete account with transactions (error explains why)
-
-**Plans**: TBD
-**UI hint**: yes
+**Planes**: 2 planes en 2 olas
+- [ ] 01-01-PLAN.md — Extend AuthProvider con métodos email/password, instalar librerías de validación (react-hook-form, zod, sonner), crear esquemas Zod
+- [ ] 01-02-PLAN.md — Crear formularios signup/login/password reset, actualizar Landing page con tabs, agregar rutas /auth/confirm y /auth/reset-password
 
 ---
 
-### Phase 4: Category Management CRUD
-**Goal**: Users can create, view, edit, and delete custom income/expense categories with proper validation
+### Fase 2: Rutas Protegidas y Aislamiento de Usuario
+**Objetivo**: Las sesiones de usuario persisten de forma segura, las rutas protegen el contenido autenticado, y los usuarios ven solo sus propios datos
 
-**Depends on**: Phase 2
+**Depende de**: Fase 1
 
-**Requirements**: CAT-01, CAT-02, CAT-03, CAT-04, CAT-05, CAT-06
+**Requisitos**: AUTH-05, AUTH-06, AUTH-07, AUTH-08, ACCT-05
 
-**Success Criteria** (what must be TRUE):
-1. User can create custom category with name, type (income/gasto), optional icon/color
-2. User can view categories grouped by type (ingresos vs gastos)
-3. User can edit category name and type
-4. User can delete empty category (no error if no transactions)
-5. Seed data categories are available to all users
-6. User cannot delete category with transactions (error explains why)
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. El usuario permanece autenticado después de refrescar el navegador
+2. El usuario puede cerrar sesión desde cualquier página y es redirigido al login
+3. Un usuario no autenticado no puede acceder a las páginas de la app (todas las rutas protegidas)
+4. El usuario A no puede ver las cuentas, transacciones o categorías del usuario B (RLS aplicado)
+5. Las políticas RLS de Supabase están activas para todas las tablas (cuentas, categorías, transacciones)
 
-**Plans**: TBD
-**UI hint**: yes
-
----
-
-### Phase 5: Transaction CRUD & Edit
-**Goal**: Users can create, view, edit, and delete transactions with automatic currency inheritance from account
-
-**Depends on**: Phase 3, Phase 4
-
-**Requirements**: TXN-01, TXN-02, TXN-03, TXN-04, TXN-08
-
-**Success Criteria** (what must be TRUE):
-1. User can create transaction with monto, fecha, categoría, cuenta, descripción
-2. Transaction automatically inherits currency from selected account (CLP or USD)
-3. User can edit existing transaction (monto, fecha, categoría, descripción, cuenta)
-4. User can delete transaction with confirmation dialog
-5. Recent 6 transactions display on dashboard without manual refresh
-
-**Plans**: TBD
-**UI hint**: yes
+**Planes**: Por definir
+**Indicación UI**: sí
 
 ---
 
-### Phase 6: Form Validation & Error Handling
-**Goal**: User-friendly validation messages, error notifications, and operation feedback throughout the app
+### Fase 3: CRUD de Gestión de Cuentas
+**Objetivo**: Los usuarios pueden crear, ver, editar y eliminar sus cuentas bancarias con seguimiento de moneda y saldo
 
-**Depends on**: Phase 5
+**Depende de**: Fase 2
 
-**Requirements**: VAL-01, VAL-02, VAL-03, VAL-04, VAL-05, VAL-06, ERR-01, ERR-02, ERR-03, ERR-04
+**Requisitos**: ACCT-01, ACCT-02, ACCT-03, ACCT-04, ACCT-06
 
-**Success Criteria** (what must be TRUE):
-1. Empty required fields show inline validation error (email, password, monto, fecha)
-2. Invalid email format shows validation error in signup/login
-3. Password <8 characters shows validation error
-4. Transaction monto <=0 shows validation error
-5. Description >255 chars shows validation error
-6. Operation errors (failed save, delete, etc.) display in toast/modal with details
-7. Delete operation errors explain reason (e.g., "Cannot delete account with 5 transactions")
-8. Login failures show specific error (email not found vs wrong password)
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. El usuario puede crear una cuenta con nombre, tipo, moneda (CLP/USD) y saldo inicial
+2. El usuario puede ver la lista de todas sus cuentas con saldo actual y tipo
+3. El usuario puede editar nombre y tipo de una cuenta
+4. El usuario puede eliminar una cuenta vacía (sin error si no tiene transacciones)
+5. El usuario no puede eliminar una cuenta con transacciones (el error explica por qué)
 
-**Plans**: TBD
-**UI hint**: yes
+**Planes**: Por definir
+**Indicación UI**: sí
 
 ---
 
-### Phase 7: Search, Filter & Sort Transactions
-**Goal**: Users can discover transactions through search, filtering, and sorting for easy navigation
+### Fase 4: CRUD de Gestión de Categorías
+**Objetivo**: Los usuarios pueden crear, ver, editar y eliminar categorías personalizadas de ingreso/gasto con validación adecuada
 
-**Depends on**: Phase 5
+**Depende de**: Fase 2
 
-**Requirements**: TXN-05, TXN-06, TXN-07
+**Requisitos**: CAT-01, CAT-02, CAT-03, CAT-04, CAT-05, CAT-06
 
-**Success Criteria** (what must be TRUE):
-1. User can filter transactions by account
-2. User can filter transactions by category
-3. User can filter by transaction type (income/gasto)
-4. User can search transactions by description text
-5. Transactions display sorted by date (most recent first)
-6. Filters and search can be combined
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. El usuario puede crear una categoría personalizada con nombre, tipo (ingreso/gasto), icono/color opcionales
+2. El usuario puede ver las categorías agrupadas por tipo (ingresos vs gastos)
+3. El usuario puede editar el nombre y tipo de una categoría
+4. El usuario puede eliminar una categoría vacía (sin error si no tiene transacciones)
+5. Las categorías del seed data están disponibles para todos los usuarios
+6. El usuario no puede eliminar una categoría con transacciones (el error explica por qué)
 
-**Plans**: TBD
-**UI hint**: yes
-
----
-
-### Phase 8: Dashboard Refinements
-**Goal**: Dashboard displays comprehensive financial overview with balances, monthly metrics, and charts
-
-**Depends on**: Phase 5
-
-**Requirements**: DASH-01, DASH-02, DASH-03, DASH-04
-
-**Success Criteria** (what must be TRUE):
-1. Dashboard shows total balance in CLP and USD separately
-2. Dashboard shows current month's income and expense totals
-3. Dashboard displays 6-month chart of income/expense trends
-4. Dashboard shows last 6 transactions in order
-5. All amounts properly formatted for their currency
-
-**Plans**: TBD
-**UI hint**: yes
+**Planes**: Por definir
+**Indicación UI**: sí
 
 ---
 
-### Phase 9: Multi-Currency Display & Performance
-**Goal**: Consistent currency formatting, optimized UX, and performance refinements across the app
+### Fase 5: CRUD de Transacciones y Edición
+**Objetivo**: Los usuarios pueden crear, ver, editar y eliminar transacciones con herencia automática de moneda desde la cuenta
 
-**Depends on**: Phase 8
+**Depende de**: Fase 3, Fase 4
 
-**Requirements**: CURR-01, CURR-02, CURR-03, CURR-04, DASH-05, PERF-01, PERF-02, PERF-03, PERF-04
+**Requisitos**: TXN-01, TXN-02, TXN-03, TXN-04, TXN-08
 
-**Success Criteria** (what must be TRUE):
-1. All CLP amounts formatted with proper separators (1.000 or 1,000 format)
-2. All USD amounts show $ symbol and .00 decimals
-3. Each transaction shows in its account's currency (no conversions)
-4. Dashboard totals display both CLP and USD correctly formatted
-5. useEffect dependency arrays fixed (fetchAll only on mount, no infinite loops)
-6. Editing transaction doesn't trigger unnecessary data refetch
-7. Form submit buttons disable while saving (showing loading state)
-8. Loading states visible while data is being fetched
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. El usuario puede crear una transacción con monto, fecha, categoría, cuenta, descripción
+2. La transacción hereda automáticamente la moneda de la cuenta seleccionada (CLP o USD)
+3. El usuario puede editar una transacción existente (monto, fecha, categoría, descripción, cuenta)
+4. El usuario puede eliminar una transacción con diálogo de confirmación
+5. Las últimas 6 transacciones se muestran en el dashboard sin refresco manual
 
-**Plans**: TBD
-**UI hint**: yes
+**Planes**: Por definir
+**Indicación UI**: sí
 
 ---
 
-## Progress Tracking
+### Fase 6: Validación de Formularios y Manejo de Errores
+**Objetivo**: Mensajes de validación amigables, notificaciones de error y retroalimentación de operaciones en toda la app
 
-| Phase | Goal | Requirements | Criteria | Status |
-|-------|------|--------------|----------|--------|
-| 1 | Supabase Auth | 4 | 4 | Not started |
-| 2 | Protected Routes | 5 | 5 | Not started |
-| 3 | Account CRUD | 5 | 5 | Not started |
-| 4 | Category CRUD | 6 | 6 | Not started |
-| 5 | Transaction CRUD | 5 | 5 | Not started |
-| 6 | Form Validation | 10 | 8 | Not started |
-| 7 | Search/Filter/Sort | 3 | 6 | Not started |
-| 8 | Dashboard | 4 | 5 | Not started |
-| 9 | Currency & Performance | 9 | 8 | Not started |
+**Depende de**: Fase 5
 
-**Total v1 Coverage: 57/57 requirements**
+**Requisitos**: VAL-01, VAL-02, VAL-03, VAL-04, VAL-05, VAL-06, ERR-01, ERR-02, ERR-03, ERR-04
+
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. Los campos requeridos vacíos muestran error de validación inline (email, contraseña, monto, fecha)
+2. El formato de email inválido muestra error de validación en registro/login
+3. La contraseña con menos de 8 caracteres muestra error de validación
+4. Un monto de transacción ≤ 0 muestra error de validación
+5. Una descripción de más de 255 caracteres muestra error de validación
+6. Los errores de operación (fallo al guardar, eliminar, etc.) se muestran en toast/modal con detalles
+7. Los errores al eliminar explican el motivo (ej: "No se puede eliminar una cuenta con 5 transacciones")
+8. Los fallos de login muestran error específico (email no encontrado vs contraseña incorrecta)
+
+**Planes**: Por definir
+**Indicación UI**: sí
 
 ---
 
-## Dependency Graph
+### Fase 7: Búsqueda, Filtro y Ordenamiento de Transacciones
+**Objetivo**: Los usuarios pueden descubrir transacciones mediante búsqueda, filtrado y ordenamiento para una navegación fácil
+
+**Depende de**: Fase 5
+
+**Requisitos**: TXN-05, TXN-06, TXN-07
+
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. El usuario puede filtrar transacciones por cuenta
+2. El usuario puede filtrar transacciones por categoría
+3. El usuario puede filtrar por tipo de transacción (ingreso/gasto)
+4. El usuario puede buscar transacciones por texto de descripción
+5. Las transacciones se muestran ordenadas por fecha (más recientes primero)
+6. Los filtros y la búsqueda se pueden combinar
+
+**Planes**: Por definir
+**Indicación UI**: sí
+
+---
+
+### Fase 8: Mejoras al Dashboard
+**Objetivo**: El dashboard muestra una visión financiera completa con saldos, métricas mensuales y gráficos
+
+**Depende de**: Fase 5
+
+**Requisitos**: DASH-01, DASH-02, DASH-03, DASH-04
+
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. El dashboard muestra el saldo total en CLP y USD por separado
+2. El dashboard muestra los totales de ingresos y gastos del mes actual
+3. El dashboard muestra un gráfico de 6 meses de tendencias de ingresos/gastos
+4. El dashboard muestra las últimas 6 transacciones en orden
+5. Todos los montos están correctamente formateados según su moneda
+
+**Planes**: Por definir
+**Indicación UI**: sí
+
+---
+
+### Fase 9: Visualización Multi-Moneda y Rendimiento
+**Objetivo**: Formateo consistente de moneda, UX optimizada y mejoras de rendimiento en toda la app
+
+**Depende de**: Fase 8
+
+**Requisitos**: CURR-01, CURR-02, CURR-03, CURR-04, DASH-05, PERF-01, PERF-02, PERF-03, PERF-04
+
+**Criterios de Éxito** (lo que debe ser VERDADERO):
+1. Todos los montos en CLP formateados con separadores adecuados (formato 1.000 o 1,000)
+2. Todos los montos en USD muestran el símbolo $ y decimales .00
+3. Cada transacción se muestra en la moneda de su cuenta (sin conversiones)
+4. Los totales del dashboard muestran tanto CLP como USD correctamente formateados
+5. Los arrays de dependencias de useEffect corregidos (fetchAll solo en mount, sin loops infinitos)
+6. Editar una transacción no provoca refetch innecesario de datos
+7. Los botones de envío del formulario se deshabilitan mientras se guarda (mostrando estado de carga)
+8. Los estados de carga son visibles mientras se obtienen datos
+
+**Planes**: Por definir
+**Indicación UI**: sí
+
+---
+
+## Seguimiento de Progreso
+
+| Fase | Objetivo | Requisitos | Criterios | Estado |
+|------|----------|------------|-----------|--------|
+| 1 | Supabase Auth | 4 | 4 | Sin iniciar |
+| 2 | Rutas Protegidas | 5 | 5 | Sin iniciar |
+| 3 | CRUD Cuentas | 5 | 5 | Sin iniciar |
+| 4 | CRUD Categorías | 6 | 6 | Sin iniciar |
+| 5 | CRUD Transacciones | 5 | 5 | Sin iniciar |
+| 6 | Validación de Formularios | 10 | 8 | Sin iniciar |
+| 7 | Búsqueda/Filtro/Orden | 3 | 6 | Sin iniciar |
+| 8 | Dashboard | 4 | 5 | Sin iniciar |
+| 9 | Moneda y Rendimiento | 9 | 8 | Sin iniciar |
+
+**Cobertura total v1: 57/57 requisitos**
+
+---
+
+## Grafo de Dependencias
 
 ```
-Phase 1: Auth Setup
+Fase 1: Configuración Auth
     ↓
-Phase 2: Protected Routes & RLS
+Fase 2: Rutas Protegidas y RLS
     ↓
-Phase 3: Account CRUD ← Phase 4: Category CRUD (parallel)
+Fase 3: CRUD Cuentas ← Fase 4: CRUD Categorías (paralelas)
     ↓                      ↓
-    └─────────Phase 5: Transaction CRUD
+    └─────────Fase 5: CRUD Transacciones
                 ↓
-        Phase 6: Validation & Errors (parallel with 7)
+        Fase 6: Validación y Errores (paralela con 7)
                 ↓
-        Phase 7: Search/Filter/Sort (parallel with 6)
+        Fase 7: Búsqueda/Filtro/Orden (paralela con 6)
                 ↓
-        Phase 8: Dashboard
+        Fase 8: Dashboard
                 ↓
-        Phase 9: Currency & Performance
+        Fase 9: Moneda y Rendimiento
 ```
 
 ---
 
-## Notes
+## Notas
 
-- Phases 3 and 4 can run in parallel after Phase 2
-- Phases 6 and 7 can run in parallel with Phase 5
-- Phases are sized for ~1 week of focused development each (solo developer)
-- All phases assume incrementally usable app (vertical slices, not horizontal layers)
-- Performance and currency formatting deferred to final phase for stability
+- Las fases 3 y 4 pueden ejecutarse en paralelo después de la Fase 2
+- Las fases 6 y 7 pueden ejecutarse en paralelo con la Fase 5
+- Las fases están dimensionadas para ~1 semana de desarrollo enfocado cada una (desarrollador solo)
+- Todas las fases asumen una app incrementalmente usable (slices verticales, no capas horizontales)
+- El rendimiento y el formateo de moneda se difieren a la fase final para mayor estabilidad
