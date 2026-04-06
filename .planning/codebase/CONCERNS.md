@@ -1,286 +1,286 @@
-# Codebase Concerns
+# Preocupaciones del Codebase
 
-**Analysis Date:** 2026-04-05
+**Fecha de Análisis:** 2026-04-05
 
-## Tech Debt
+## Deuda Técnica
 
-**Error Handling Not Implemented:**
-- Issue: Store methods return `{ error }` but errors are never displayed to users. Failed operations silently continue.
-- Files: `src/store/useFinanceStore.js`, `src/pages/Transactions.jsx`
-- Impact: Users cannot see when transaction creation or deletion fails. Data inconsistencies can occur without notification.
-- Fix approach: Add error state to store, display error toast/modal in UI components, validate responses before state updates.
+**Manejo de Errores No Implementado:**
+- Problema: Los métodos del store retornan `{ error }` pero los errores nunca se muestran a los usuarios. Las operaciones fallidas continúan silenciosamente.
+- Archivos: `src/store/useFinanceStore.js`, `src/pages/Transactions.jsx`
+- Impacto: Los usuarios no pueden saber cuándo falla la creación o eliminación de transacciones. Pueden ocurrir inconsistencias de datos sin notificación.
+- Solución: Agregar estado de error al store, mostrar toast/modal de error en los componentes UI, validar respuestas antes de actualizar el estado.
 
-**Missing Input Validation:**
-- Issue: Form submission validates only that amount and date are present (`if (!form.amount || !form.date)`), but doesn't validate amount > 0, date format, or numeric type before parsing.
-- Files: `src/pages/Transactions.jsx` (line 46)
-- Impact: Invalid transactions (negative amounts, malformed dates) could be saved to database. User can enter "abc" in amount field and parseFloat returns NaN.
-- Fix approach: Add client-side validation before submission, implement server-side validation in Supabase, set `step="0.01" min="0"` attributes properly on input (already present but not enforced).
+**Validación de Input Faltante:**
+- Problema: El envío del formulario valida solo que monto y fecha estén presentes (`if (!form.amount || !form.date)`), pero no valida monto > 0, formato de fecha, o tipo numérico antes de parsear.
+- Archivos: `src/pages/Transactions.jsx` (línea 46)
+- Impacto: Transacciones inválidas (montos negativos, fechas malformadas) podrían guardarse en la base de datos. El usuario puede ingresar "abc" en el campo monto y parseFloat retorna NaN.
+- Solución: Agregar validación del lado del cliente antes del envío, implementar validación del lado del servidor en Supabase, establecer atributos `step="0.01" min="0"` correctamente en el input (ya están presentes pero no se aplican).
 
-**No Loading State for Async Operations:**
-- Issue: `fetchAll()` called without dependency in useEffect (line 34-36 in Dashboard/Transactions/Accounts). Missing dependency array causes re-fetching on every render.
-- Files: `src/pages/Dashboard.jsx` (line 36), `src/pages/Transactions.jsx` (line 34), `src/pages/Accounts.jsx` (line 27)
-- Impact: Potential infinite fetch loops, network performance degradation, unnecessary database queries.
-- Fix approach: Add empty dependency array `[]` to useEffect to fetch only on mount.
+**Sin Estado de Carga para Operaciones Asíncronas:**
+- Problema: `fetchAll()` llamado sin dependencia en useEffect (líneas 34-36 en Dashboard/Transactions/Accounts). El array de dependencias faltante causa re-fetch en cada render.
+- Archivos: `src/pages/Dashboard.jsx` (línea 36), `src/pages/Transactions.jsx` (línea 34), `src/pages/Accounts.jsx` (línea 27)
+- Impacto: Posibles loops infinitos de fetch, degradación del rendimiento de red, consultas innecesarias a la base de datos.
+- Solución: Agregar array de dependencias vacío `[]` al useEffect para fetchear solo en el mount.
 
-**Inefficient State Refresh Pattern:**
-- Issue: Every mutation (`addTransaction`, `deleteTransaction`, `updateAccountBalance`) refetches ALL data instead of optimistic updates.
-- Files: `src/store/useFinanceStore.js` (lines 10-16, 27, 33, 43)
-- Impact: Slow UI feedback, high network usage, poor UX especially on mobile or slow connections. Transactions take multiple seconds to appear/disappear.
-- Fix approach: Implement optimistic updates - update local state immediately, revert on error. Only do full refetch if needed.
+**Patrón Ineficiente de Refresco de Estado:**
+- Problema: Cada mutación (`addTransaction`, `deleteTransaction`, `updateAccountBalance`) refetchea TODOS los datos en lugar de hacer actualizaciones optimistas.
+- Archivos: `src/store/useFinanceStore.js` (líneas 10-16, 27, 33, 43)
+- Impacto: Retroalimentación UI lenta, alto uso de red, mala UX especialmente en móvil o conexiones lentas. Las transacciones tardan varios segundos en aparecer/desaparecer.
+- Solución: Implementar actualizaciones optimistas - actualizar el estado local inmediatamente, revertir en caso de error. Solo hacer refetch completo si es necesario.
 
-**Type Safety Missing Completely:**
-- Issue: Codebase uses `.jsx` but no TypeScript. No prop validation, no type hints for Zustand store.
-- Files: Entire codebase
-- Impact: Runtime errors undetected, refactoring errors, IDE autocomplete missing, data validation gaps.
-- Fix approach: Migrate to `.tsx`, add PropTypes as minimum, or add TypeScript and tsconfig setup.
+**Type Safety Completamente Ausente:**
+- Problema: El codebase usa `.jsx` pero sin TypeScript. Sin validación de props, sin hints de tipo para el store Zustand.
+- Archivos: Todo el codebase
+- Impacto: Errores de runtime no detectados, errores de refactoring, autocompletado del IDE faltante, brechas de validación de datos.
+- Solución: Migrar a `.tsx`, agregar PropTypes como mínimo, o agregar TypeScript y configuración de tsconfig.
 
-## Known Bugs
+## Bugs Conocidos
 
-**Date String Handling Inconsistent:**
-- Symptoms: Timezone offset issues possible when parsing dates. Manual `T00:00:00` appended to date strings.
-- Files: `src/pages/Dashboard.jsx` (lines 16, 44, 206), `src/pages/Transactions.jsx` (line 139), `src/pages/Accounts.jsx` (line 29)
-- Trigger: Viewing transactions on different timezone from where they were created could show wrong dates.
-- Workaround: None - data integrity at risk. Store dates as ISO strings with explicit timezone info.
+**Manejo Inconsistente de Strings de Fecha:**
+- Síntomas: Posibles problemas de offset de zona horaria al parsear fechas. `T00:00:00` agregado manualmente a strings de fecha.
+- Archivos: `src/pages/Dashboard.jsx` (líneas 16, 44, 206), `src/pages/Transactions.jsx` (línea 139), `src/pages/Accounts.jsx` (línea 29)
+- Disparador: Ver transacciones en una zona horaria diferente a donde se crearon podría mostrar fechas incorrectas.
+- Workaround: Ninguno - integridad de datos en riesgo. Almacenar fechas como strings ISO con información de zona horaria explícita.
 
-**Soft Delete Confirmation Uses `confirm()` Browser Dialog:**
-- Symptoms: Native browser confirmation dialog (unstyled, jarring).
-- Files: `src/pages/Transactions.jsx` (line 61)
-- Trigger: User clicks delete button
-- Workaround: None. UX inconsistent with app design.
-- Fix approach: Replace with custom modal dialog matching app design, add undo option.
+**Confirmación de Eliminación Suave Usa Diálogo `confirm()` del Navegador:**
+- Síntomas: Diálogo de confirmación nativo del navegador (sin estilos, discordante).
+- Archivos: `src/pages/Transactions.jsx` (línea 61)
+- Disparador: El usuario hace clic en el botón eliminar
+- Workaround: Ninguno. UX inconsistente con el diseño de la app.
+- Solución: Reemplazar con modal personalizado que coincida con el diseño de la app, agregar opción de deshacer.
 
-**Number Coercion in Calculations:**
-- Symptoms: `Number(t.amount)` called throughout, but database may store as strings. No validation on database schema.
-- Files: `src/pages/Dashboard.jsx` (lines 49, 53, 57, 64, 65, 84, 94), `src/pages/Accounts.jsx` (lines 29, 33, 34, 84, 94)
-- Trigger: If database stores amounts as text instead of numeric, calculations fail silently or show NaN.
-- Workaround: None - requires database schema verification.
+**Coerción de Números en Cálculos:**
+- Síntomas: `Number(t.amount)` llamado en todas partes, pero la base de datos puede almacenar como strings. Sin validación del esquema de la base de datos.
+- Archivos: `src/pages/Dashboard.jsx` (líneas 49, 53, 57, 64, 65, 84, 94), `src/pages/Accounts.jsx` (líneas 29, 33, 34, 84, 94)
+- Disparador: Si la base de datos almacena montos como texto en lugar de numérico, los cálculos fallan silenciosamente o muestran NaN.
+- Workaround: Ninguno - requiere verificación del esquema de la base de datos.
 
-## Security Considerations
+## Consideraciones de Seguridad
 
-**Exposed Supabase Credentials:**
-- Risk: Anon key visible in environment file and source code. Any user can see the key in browser DevTools and make unauthorized API calls to Supabase with full access to the anon role.
-- Files: `src/lib/supabase/client.js`, `.env.local`
-- Current mitigation: Supabase RLS (Row-Level Security) policies assumed but not verified in code.
-- Recommendations:
-  1. Implement RLS policies in Supabase to restrict data access by user
-  2. Use session/user ID in queries to enforce ownership
-  3. Never assume anon key is "safe" - always use RLS policies
-  4. Add `.env.local` to `.gitignore` explicitly (check if present)
+**Credenciales de Supabase Expuestas:**
+- Riesgo: La clave anónima visible en el archivo de entorno y el código fuente. Cualquier usuario puede ver la clave en DevTools del navegador y hacer llamadas API no autorizadas a Supabase con acceso total al rol anónimo.
+- Archivos: `src/lib/supabase/client.js`, `.env.local`
+- Mitigación actual: Se asumen políticas RLS (Row-Level Security) de Supabase pero no están verificadas en el código.
+- Recomendaciones:
+  1. Implementar políticas RLS en Supabase para restringir el acceso a datos por usuario
+  2. Usar session/user ID en las consultas para aplicar la propiedad
+  3. Nunca asumir que la clave anónima es "segura" - siempre usar políticas RLS
+  4. Agregar `.env.local` al `.gitignore` explícitamente (verificar si está presente)
 
-**No Authentication System Implemented:**
-- Risk: Anyone can access all accounts and transactions. No user login, no session management, no user isolation.
-- Files: Entire app - missing `src/lib/auth`, missing auth checks in store, missing user ID in data model
-- Current mitigation: None
-- Recommendations:
-  1. Implement Supabase Auth with email/password or OAuth
-  2. Add auth state to store (currentUser)
-  3. Filter all queries by current user ID
-  4. Protect sensitive routes with auth guard
-  5. Store user_id on all financial records
+**Sin Sistema de Autenticación Implementado:**
+- Riesgo: Cualquiera puede acceder a todas las cuentas y transacciones. Sin login de usuario, sin gestión de sesión, sin aislamiento de usuario.
+- Archivos: Toda la app - falta `src/lib/auth`, faltan verificaciones de auth en el store, falta user ID en el modelo de datos
+- Mitigación actual: Ninguna
+- Recomendaciones:
+  1. Implementar Supabase Auth con email/password u OAuth
+  2. Agregar estado de auth al store (currentUser)
+  3. Filtrar todas las consultas por ID del usuario actual
+  4. Proteger rutas sensibles con guard de auth
+  5. Almacenar user_id en todos los registros financieros
 
-**No Input Sanitization:**
-- Risk: Description and category names from user input displayed directly in DOM without escaping.
-- Files: `src/pages/Dashboard.jsx` (line 203), `src/pages/Transactions.jsx` (line 136), display of `t.description` and category names
-- Current mitigation: React auto-escapes by default, but custom HTML in dialog inline styles could be vulnerable
-- Recommendations: Maintain React's default XSS protection, validate description input length (max 255 chars), avoid dangerouslySetInnerHTML.
+**Sin Sanitización de Input:**
+- Riesgo: La descripción y nombres de categorías del input del usuario se muestran directamente en el DOM sin escapar.
+- Archivos: `src/pages/Dashboard.jsx` (línea 203), `src/pages/Transactions.jsx` (línea 136), visualización de `t.description` y nombres de categorías
+- Mitigación actual: React auto-escapa por defecto, pero HTML personalizado en estilos inline del dialog podría ser vulnerable
+- Recomendaciones: Mantener la protección XSS por defecto de React, validar la longitud del input de descripción (máx 255 chars), evitar dangerouslySetInnerHTML.
 
-**Unencrypted Data in Transit:**
-- Risk: Relies entirely on HTTPS provided by Supabase. No additional encryption for sensitive financial data.
-- Current mitigation: HTTPS provided by Supabase (verify in production)
-- Recommendations:
-  1. Ensure only HTTPS connections (no fallback to HTTP)
-  2. Consider E2E encryption for sensitive fields if needed
-  3. Add CSP headers to prevent MITM attacks
+**Datos Sin Encriptar en Tránsito:**
+- Riesgo: Depende completamente de HTTPS provisto por Supabase. Sin encriptación adicional para datos financieros sensibles.
+- Mitigación actual: HTTPS provisto por Supabase (verificar en producción)
+- Recomendaciones:
+  1. Asegurar solo conexiones HTTPS (sin fallback a HTTP)
+  2. Considerar encriptación E2E para campos sensibles si es necesario
+  3. Agregar headers CSP para prevenir ataques MITM
 
-**Dialog Backdrop Click Closes Modal Without Confirmation:**
-- Risk: User can accidentally close transaction dialog by clicking outside, losing form data.
-- Files: `src/components/ui/dialog.jsx` (line 10)
-- Current mitigation: None
-- Recommendations: Add confirmation if form has unsaved changes, or disable backdrop close while form is dirty.
+**Clic en Backdrop del Diálogo Cierra el Modal Sin Confirmación:**
+- Riesgo: El usuario puede cerrar accidentalmente el diálogo de transacción haciendo clic fuera, perdiendo datos del formulario.
+- Archivos: `src/components/ui/dialog.jsx` (línea 10)
+- Mitigación actual: Ninguna
+- Recomendaciones: Agregar confirmación si el formulario tiene cambios sin guardar, o deshabilitar el cierre por backdrop mientras el formulario está sucio.
 
-## Performance Bottlenecks
+## Cuellos de Botella de Rendimiento
 
-**N+1 Query Pattern in Account Stats:**
-- Problem: `getAccountStats()` called in map loop, each iteration filters entire transactions array.
-- Files: `src/pages/Accounts.jsx` (lines 31-36, 104)
-- Cause: Function re-filters all transactions for each account. With 1000+ transactions, O(n*m) complexity.
-- Improvement path: Memoize grouped stats object at component level, compute once per render not per account.
+**Patrón N+1 en Estadísticas de Cuentas:**
+- Problema: `getAccountStats()` llamado en un loop map, cada iteración filtra todo el array de transacciones.
+- Archivos: `src/pages/Accounts.jsx` (líneas 31-36, 104)
+- Causa: La función re-filtra todas las transacciones para cada cuenta. Con 1000+ transacciones, complejidad O(n*m).
+- Mejora: Memoizar el objeto de estadísticas agrupadas a nivel de componente, calcular una vez por render no por cuenta.
 
-**Full Data Refetch on Every Mutation:**
-- Problem: `fetchAll()` re-queries all transactions, categories, and accounts (3 separate requests) after each single transaction add/delete.
-- Files: `src/store/useFinanceStore.js` (lines 27, 33)
-- Cause: No optimistic updates or selective updates
-- Improvement path:
-  1. Implement local state update immediately
-  2. Only fetch categories/accounts if they change
-  3. Append new transaction to array instead of refetching
+**Refetch Completo de Datos en Cada Mutación:**
+- Problema: `fetchAll()` re-consulta todas las transacciones, categorías y cuentas (3 solicitudes separadas) después de cada transacción individual agregada/eliminada.
+- Archivos: `src/store/useFinanceStore.js` (líneas 27, 33)
+- Causa: Sin actualizaciones optimistas ni actualizaciones selectivas
+- Mejora:
+  1. Implementar actualización del estado local inmediatamente
+  2. Solo fetchear categorías/cuentas si cambian
+  3. Agregar nueva transacción al array en lugar de refetchear
 
-**Chart Data Recalculation:**
-- Problem: `chartData` useMemo recalculates all 6-month data on every transaction change.
-- Files: `src/pages/Dashboard.jsx` (lines 59-68)
-- Cause: No memoization of month grouping object - creates new object every time
-- Improvement path: Memoize month grouping, only rebuild if transactions actually change.
+**Recálculo de Datos del Gráfico:**
+- Problema: `chartData` useMemo recalcula todos los datos de 6 meses en cada cambio de transacción.
+- Archivos: `src/pages/Dashboard.jsx` (líneas 59-68)
+- Causa: Sin memoización del objeto de agrupación mensual - crea nuevo objeto cada vez
+- Mejora: Memoizar la agrupación mensual, reconstruir solo si las transacciones realmente cambian.
 
-**Missing Pagination:**
-- Problem: All transactions loaded at once. No pagination, virtualization, or lazy loading.
-- Files: `src/pages/Transactions.jsx` (line 119), `src/pages/Dashboard.jsx` (line 70)
-- Cause: Using `.slice(0, 6)` for "recent" but displaying all filtered transactions
-- Impact: Will become slow with 10,000+ transactions
-- Improvement path: Implement pagination or infinite scroll, virtualize list rendering.
+**Sin Paginación:**
+- Problema: Todas las transacciones se cargan de una vez. Sin paginación, virtualización o carga diferida.
+- Archivos: `src/pages/Transactions.jsx` (línea 119), `src/pages/Dashboard.jsx` (línea 70)
+- Causa: Usando `.slice(0, 6)` para "recientes" pero mostrando todas las transacciones filtradas
+- Impacto: Se volverá lento con 10.000+ transacciones
+- Mejora: Implementar paginación o scroll infinito, virtualizar el renderizado de listas.
 
-**No Caching Strategy:**
-- Problem: Each navigation back to Dashboard refetches all data due to missing dependency array in useEffect.
-- Files: Every page component
-- Cause: fetchAll() has no cache, called on every component mount
-- Improvement path:
-  1. Cache data in store with expiry
-  2. Check if data is "fresh" before refetching
-  3. Use stale-while-revalidate pattern
+**Sin Estrategia de Caché:**
+- Problema: Cada navegación de regreso al Dashboard refetchea todos los datos debido al array de dependencias faltante en useEffect.
+- Archivos: Todos los componentes de página
+- Causa: fetchAll() sin caché, llamado en cada mount de componente
+- Mejora:
+  1. Cachear datos en el store con expiración
+  2. Verificar si los datos son "frescos" antes de refetchear
+  3. Usar el patrón stale-while-revalidate
 
-## Fragile Areas
+## Áreas Frágiles
 
-**Zustand Store Has No Persistence:**
-- Files: `src/store/useFinanceStore.js`
-- Why fragile: All data lost on page refresh. User expects financial data to persist across sessions.
-- Safe modification: Add zustand persist middleware, implement localStorage or IndexedDB hydration.
-- Test coverage: Zero tests for store logic
+**Store Zustand Sin Persistencia:**
+- Archivos: `src/store/useFinanceStore.js`
+- Por qué es frágil: Todos los datos se pierden al refrescar la página. El usuario espera que los datos financieros persistan entre sesiones.
+- Modificación segura: Agregar persist middleware de zustand, implementar hidratación con localStorage o IndexedDB.
+- Cobertura de tests: Sin tests para la lógica del store
 
-**Hardcoded Account Type Mapping:**
-- Files: `src/pages/Accounts.jsx` (lines 12-22)
-- Why fragile: Icon and color mapping only works for exact name matches ('Efectivo', 'Banco', 'Tarjeta'). If account names don't match exactly, default Wallet icon is shown. Adding new account types requires code change.
-- Safe modification: Move mapping to database, fetch icon/color with account data, implement fallback icon strategy.
-- Test coverage: No tests
+**Mapeo de Tipo de Cuenta Hardcodeado:**
+- Archivos: `src/pages/Accounts.jsx` (líneas 12-22)
+- Por qué es frágil: El mapeo de íconos y colores solo funciona para coincidencias exactas de nombre ('Efectivo', 'Banco', 'Tarjeta'). Si los nombres de cuenta no coinciden exactamente, se muestra el ícono Wallet por defecto. Agregar nuevos tipos de cuenta requiere cambio de código.
+- Modificación segura: Mover el mapeo a la base de datos, obtener ícono/color con los datos de la cuenta, implementar estrategia de ícono fallback.
+- Cobertura de tests: Sin tests
 
-**Fixed 6-Month Chart Window:**
-- Files: `src/pages/Dashboard.jsx` (line 67)
-- Why fragile: `.slice(-6)` hardcoded. If user has less than 6 months of data, chart looks empty. Can't view older data. No way to change period.
-- Safe modification: Add date range selector, implement infinite historical view.
-- Test coverage: No tests for chart data logic
+**Ventana de Gráfico Fija de 6 Meses:**
+- Archivos: `src/pages/Dashboard.jsx` (línea 67)
+- Por qué es frágil: `.slice(-6)` hardcodeado. Si el usuario tiene menos de 6 meses de datos, el gráfico se ve vacío. No se pueden ver datos más antiguos. Sin forma de cambiar el período.
+- Modificación segura: Agregar selector de rango de fechas, implementar vista histórica infinita.
+- Cobertura de tests: Sin tests para la lógica de datos del gráfico
 
-**Missing Error Boundary:**
-- Files: `src/App.jsx`, all pages
-- Why fragile: Single runtime error in any component crashes entire app with no fallback. No error logging.
-- Safe modification: Add React ErrorBoundary wrapper in Layout, implement graceful error UI.
-- Test coverage: Zero error handling tests
+**Error Boundary Faltante:**
+- Archivos: `src/App.jsx`, todas las páginas
+- Por qué es frágil: Un error de runtime en cualquier componente bloquea toda la app sin fallback. Sin logging de errores.
+- Modificación segura: Agregar wrapper React ErrorBoundary en Layout, implementar UI de error elegante.
+- Cobertura de tests: Sin tests de manejo de errores
 
-**Dialog Closing Logic:**
-- Files: `src/pages/Transactions.jsx` (line 170)
-- Why fragile: Dialog uses `onClose` prop but Dialog component also has onClick on backdrop. Can close in multiple ways, state gets confused if form data exists.
-- Safe modification: Consolidate dialog closing, add dirty form detection.
-- Test coverage: No tests
+**Lógica de Cierre del Diálogo:**
+- Archivos: `src/pages/Transactions.jsx` (línea 170)
+- Por qué es frágil: El diálogo usa prop `onClose` pero el componente Dialog también tiene onClick en el backdrop. Puede cerrarse de múltiples formas, el estado se confunde si existen datos del formulario.
+- Modificación segura: Consolidar el cierre del diálogo, agregar detección de formulario sucio.
+- Cobertura de tests: Sin tests
 
-## Scaling Limits
+## Límites de Escalabilidad
 
-**No Backend API Layer:**
-- Current capacity: Limited to what Supabase client SDK can do. No middleware, no business logic layer.
-- Limit: Cannot add server-side validation, rate limiting, audit logging, complex calculations.
-- Scaling path: Build Next.js API routes or Express backend, move Supabase access to server-only.
+**Sin Capa de API Backend:**
+- Capacidad actual: Limitada a lo que el SDK cliente de Supabase puede hacer. Sin middleware, sin capa de lógica de negocio.
+- Límite: No se puede agregar validación del lado del servidor, rate limiting, logging de auditoría, cálculos complejos.
+- Camino de escalado: Construir rutas de API en Next.js o backend Express, mover el acceso a Supabase solo al servidor.
 
-**Single Zustand Store for All Data:**
-- Current capacity: Works fine for 100-1000 transactions. Memory usage grows linearly.
-- Limit: Refetching all data on every mutation becomes unbearable at 10,000+ transactions.
-- Scaling path: Implement pagination in store, split into multiple stores (transactions vs. accounts), add server-side caching.
+**Store Zustand Único para Todos los Datos:**
+- Capacidad actual: Funciona bien para 100-1000 transacciones. El uso de memoria crece linealmente.
+- Límite: Refetchear todos los datos en cada mutación se vuelve insoportable con 10.000+ transacciones.
+- Camino de escalado: Implementar paginación en el store, dividir en múltiples stores (transacciones vs. cuentas), agregar caché del lado del servidor.
 
-**No Database Indexing Strategy Visible:**
-- Current capacity: Unknown - depends on Supabase RLS performance
-- Limit: Queries on `account_id`, `date`, `type` without indexes will slow down significantly
-- Scaling path: Add indexes on `account_id`, `user_id` (when added), `date`, `type` in Supabase migrations.
+**Sin Estrategia de Indexación de Base de Datos Visible:**
+- Capacidad actual: Desconocida - depende del rendimiento RLS de Supabase
+- Límite: Las consultas en `account_id`, `date`, `type` sin índices se volverán significativamente más lentas
+- Camino de escalado: Agregar índices en `account_id`, `user_id` (cuando se agregue), `date`, `type` en las migraciones de Supabase.
 
-**Client-Side Filtering Only:**
-- Current capacity: Works for <1000 transactions. Search filters all data in JavaScript.
-- Limit: 10,000 transactions = 10,000 filter operations per keystroke
-- Scaling path: Implement server-side search and filtering, add full-text search.
+**Solo Filtrado del Lado del Cliente:**
+- Capacidad actual: Funciona para <1000 transacciones. Los filtros de búsqueda procesan todos los datos en JavaScript.
+- Límite: 10.000 transacciones = 10.000 operaciones de filtro por pulsación de tecla
+- Camino de escalado: Implementar búsqueda y filtrado del lado del servidor, agregar búsqueda full-text.
 
-## Dependencies at Risk
+## Dependencias en Riesgo
 
-**vite-plugin-pwa with No Service Worker Strategy:**
-- Risk: PWA plugin enabled but no precaching strategy defined, no offline mode.
-- Impact: App appears "offline-ready" but will crash when offline.
-- Migration plan: Either remove PWA plugin or implement proper offline support with proper cache strategies.
+**vite-plugin-pwa Sin Estrategia de Service Worker:**
+- Riesgo: Plugin PWA habilitado pero sin estrategia de precaching definida, sin modo offline.
+- Impacto: La app parece "lista para offline" pero fallará cuando esté offline.
+- Plan de migración: Ya sea eliminar el plugin PWA o implementar soporte offline adecuado con estrategias de caché apropiadas.
 
-**zustand Without Persist Plugin:**
-- Risk: Popular state library but no built-in persistence. Data lost on refresh.
-- Impact: User enters transactions, refreshes page, loses all data.
-- Migration plan: Add `zustand/middleware/immer` and `zustand/middleware/persist`, implement hydration.
+**zustand Sin Plugin de Persistencia:**
+- Riesgo: Librería de estado popular pero sin persistencia integrada. Los datos se pierden al refrescar.
+- Impacto: El usuario ingresa transacciones, refresca la página, pierde todos los datos.
+- Plan de migración: Agregar `zustand/middleware/immer` y `zustand/middleware/persist`, implementar hidratación.
 
-**recharts Dependency for Single Chart:**
-- Risk: Large charting library imported for one chart component. Bundle size impact.
-- Impact: Larger initial bundle, slower first paint on mobile.
-- Migration plan: Replace with lightweight alternative (chart.js, tiny-bar-chart) or use SVG/Canvas directly.
+**Dependencia de recharts para un Solo Gráfico:**
+- Riesgo: Gran librería de gráficos importada para un único componente de gráfico. Impacto en el tamaño del bundle.
+- Impacto: Bundle inicial más grande, primer paint más lento en móvil.
+- Plan de migración: Reemplazar con alternativa ligera (chart.js, tiny-bar-chart) o usar SVG/Canvas directamente.
 
-**Missing Testing Framework:**
-- Risk: No jest/vitest/testing-library config. No test infrastructure.
-- Impact: Cannot catch regressions, refactoring is dangerous.
-- Migration plan: Add vitest + @testing-library/react, write tests for store and components.
+**Framework de Testing Faltante:**
+- Riesgo: Sin configuración de jest/vitest/testing-library. Sin infraestructura de testing.
+- Impacto: No se pueden detectar regresiones, el refactoring es peligroso.
+- Plan de migración: Agregar vitest + @testing-library/react, escribir tests para el store y los componentes.
 
-## Missing Critical Features
+## Características Críticas Faltantes
 
-**No Backup/Export Functionality:**
-- Problem: User financial data trapped in Supabase. No way to export as CSV, JSON, or PDF.
-- Blocks: Data portability, tax reporting, offline analysis.
+**Sin Funcionalidad de Backup/Exportación:**
+- Problema: Los datos financieros del usuario atrapados en Supabase. Sin forma de exportar como CSV, JSON o PDF.
+- Bloquea: Portabilidad de datos, reportes de impuestos, análisis offline.
 
-**No Category Management:**
-- Problem: Categories are read-only. Users cannot create custom categories.
-- Blocks: Users must use predefined categories (Efectivo, Banco, Tarjeta).
+**Sin Gestión de Categorías:**
+- Problema: Las categorías son de solo lectura. Los usuarios no pueden crear categorías personalizadas.
+- Bloquea: Los usuarios deben usar categorías predefinidas (Efectivo, Banco, Tarjeta).
 
-**No Account Management:**
-- Problem: Accounts are read-only, cannot create or edit accounts.
-- Blocks: Users stuck with seed data, cannot add new bank accounts or delete old ones.
+**Sin Gestión de Cuentas:**
+- Problema: Las cuentas son de solo lectura, no se pueden crear ni editar.
+- Bloquea: Los usuarios atascados con seed data, no pueden agregar nuevas cuentas bancarias ni eliminar las antiguas.
 
-**No Budget Alerts or Warnings:**
-- Problem: App shows historical data only. No spending goals, alerts, or notifications.
-- Blocks: Users cannot get warned about overspending.
+**Sin Alertas ni Advertencias de Presupuesto:**
+- Problema: La app muestra solo datos históricos. Sin metas de gasto, alertas ni notificaciones.
+- Bloquea: Los usuarios no pueden recibir advertencias sobre gastos excesivos.
 
-**No Recurring Transactions:**
-- Problem: Cannot set up automatic monthly transactions, must manually enter each time.
-- Blocks: Users cannot automate salary, rent, subscriptions.
+**Sin Transacciones Recurrentes:**
+- Problema: No se puede configurar transacciones mensuales automáticas, hay que ingresar cada vez manualmente.
+- Bloquea: Los usuarios no pueden automatizar sueldo, arriendo, suscripciones.
 
-**No Multi-Currency Support:**
-- Problem: All calculations assume ARS. Cannot switch currencies or convert between them.
-- Blocks: Users with multiple currency accounts cannot properly track wealth.
+**Sin Soporte Multi-Moneda:**
+- Problema: Todos los cálculos asumen ARS. No se puede cambiar de moneda ni convertir entre ellas.
+- Bloquea: Los usuarios con cuentas en múltiples monedas no pueden hacer seguimiento correcto de su patrimonio.
 
-**No Data Validation in Supabase:**
-- Problem: Relying on client-side validation only. Anyone with API key can insert invalid data.
-- Blocks: Data integrity cannot be guaranteed.
+**Sin Validación de Datos en Supabase:**
+- Problema: Dependiendo solo de validación del lado del cliente. Cualquiera con la clave API puede insertar datos inválidos.
+- Bloquea: No se puede garantizar la integridad de los datos.
 
-## Test Coverage Gaps
+## Brechas de Cobertura de Tests
 
-**Store Logic Untested:**
-- What's not tested: `useFinanceStore` methods - `fetchAll()`, `addTransaction()`, `deleteTransaction()`, `updateAccountBalance()`.
-- Files: `src/store/useFinanceStore.js`
-- Risk: Store refactoring or bug fixes could break data flow without detection.
-- Priority: High
+**Lógica del Store Sin Testear:**
+- Qué no se testea: Métodos de `useFinanceStore` - `fetchAll()`, `addTransaction()`, `deleteTransaction()`, `updateAccountBalance()`.
+- Archivos: `src/store/useFinanceStore.js`
+- Riesgo: El refactoring del store o correcciones de bugs podrían romper el flujo de datos sin detección.
+- Prioridad: Alta
 
-**Component Integration Untested:**
-- What's not tested: Component rendering, form submission, transaction deletion flow end-to-end.
-- Files: `src/pages/Dashboard.jsx`, `src/pages/Transactions.jsx`, `src/pages/Accounts.jsx`
-- Risk: UI bugs, form validation failures, navigation issues not caught.
-- Priority: High
+**Integración de Componentes Sin Testear:**
+- Qué no se testea: Renderizado de componentes, envío de formularios, flujo de eliminación de transacciones de extremo a extremo.
+- Archivos: `src/pages/Dashboard.jsx`, `src/pages/Transactions.jsx`, `src/pages/Accounts.jsx`
+- Riesgo: Bugs UI, fallos de validación de formularios, problemas de navegación no detectados.
+- Prioridad: Alta
 
-**Date Handling Untested:**
-- What's not tested: Date parsing, month grouping, timezone handling in `getMonthName()` and chart data.
-- Files: `src/pages/Dashboard.jsx`
-- Risk: Date display bugs, timezone issues, off-by-one errors in month calculation.
-- Priority: Medium
+**Manejo de Fechas Sin Testear:**
+- Qué no se testea: Parseo de fechas, agrupación mensual, manejo de zona horaria en `getMonthName()` y datos del gráfico.
+- Archivos: `src/pages/Dashboard.jsx`
+- Riesgo: Bugs de visualización de fechas, problemas de zona horaria, errores por uno en el cálculo de meses.
+- Prioridad: Media
 
-**Number Formatting Untested:**
-- What's not tested: Currency formatting with `formatCurrency()`, Number coercion in calculations.
-- Files: Multiple files
-- Risk: Display bugs, incorrect calculations, NaN propagation.
-- Priority: Medium
+**Formateo de Números Sin Testear:**
+- Qué no se testea: Formateo de moneda con `formatCurrency()`, coerción de Number en cálculos.
+- Archivos: Múltiples archivos
+- Riesgo: Bugs de visualización, cálculos incorrectos, propagación de NaN.
+- Prioridad: Media
 
-**Filter and Search Untested:**
-- What's not tested: Search functionality, filter toggle, category-type filtering.
-- Files: `src/pages/Transactions.jsx`
-- Risk: Filters not working, showing wrong data, edge cases with empty state.
-- Priority: Medium
+**Filtro y Búsqueda Sin Testear:**
+- Qué no se testea: Funcionalidad de búsqueda, toggle de filtro, filtrado por tipo de categoría.
+- Archivos: `src/pages/Transactions.jsx`
+- Riesgo: Filtros que no funcionan, mostrando datos incorrectos, casos borde con estado vacío.
+- Prioridad: Media
 
-**Responsive Design Untested:**
-- What's not tested: Mobile layout, desktop layout, navigation switching, touch interactions.
-- Files: `src/components/Layout.jsx`, all pages
-- Risk: Layout breaking on different screen sizes, mobile unusable.
-- Priority: Medium
+**Diseño Responsivo Sin Testear:**
+- Qué no se testea: Layout móvil, layout de escritorio, cambio de navegación, interacciones táctiles.
+- Archivos: `src/components/Layout.jsx`, todas las páginas
+- Riesgo: Layout roto en diferentes tamaños de pantalla, móvil inutilizable.
+- Prioridad: Media
 
 ---
 
-*Concerns audit: 2026-04-05*
+*Auditoría de preocupaciones: 2026-04-05*

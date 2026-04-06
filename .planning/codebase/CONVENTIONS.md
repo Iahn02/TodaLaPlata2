@@ -1,152 +1,152 @@
-# Coding Conventions
+# Convenciones de Código
 
-**Analysis Date:** 2026-04-05
+**Fecha de Análisis:** 2026-04-05
 
-## Naming Patterns
+## Patrones de Nomenclatura
 
-**Files:**
-- React components: PascalCase (e.g., `Dashboard.jsx`, `Layout.jsx`, `Button.jsx`)
-- UI primitives: lowercase (e.g., `button.jsx`, `input.jsx`, `card.jsx`, `dialog.jsx`)
-- Utilities/utilities: camelCase (e.g., `useFinanceStore.js`, `client.js`, `utils.js`)
-- Store hooks: camelCase with `use` prefix (e.g., `useFinanceStore.js`)
+**Archivos:**
+- Componentes React: PascalCase (ej: `Dashboard.jsx`, `Layout.jsx`, `Button.jsx`)
+- Primitivos UI: minúsculas (ej: `button.jsx`, `input.jsx`, `card.jsx`, `dialog.jsx`)
+- Utilidades: camelCase (ej: `useFinanceStore.js`, `client.js`, `utils.js`)
+- Hooks de store: camelCase con prefijo `use` (ej: `useFinanceStore.js`)
 
-**Functions:**
-- React components: PascalCase (exported default function)
-- Helper functions: camelCase (e.g., `formatCurrency()`, `getMonthName()`, `getAccountStats()`)
-- Event handlers: camelCase with `handle` prefix (e.g., `handleSubmit()`, `handleDelete()`)
-- Custom hooks: camelCase with `use` prefix (e.g., `useFinanceStore`)
+**Funciones:**
+- Componentes React: PascalCase (función exportada por defecto)
+- Funciones helper: camelCase (ej: `formatCurrency()`, `getMonthName()`, `getAccountStats()`)
+- Manejadores de eventos: camelCase con prefijo `handle` (ej: `handleSubmit()`, `handleDelete()`)
+- Hooks personalizados: camelCase con prefijo `use` (ej: `useFinanceStore`)
 
 **Variables:**
-- React state/props: camelCase (e.g., `transactions`, `accounts`, `loading`)
-- Constants: camelCase (e.g., `emptyForm`, `navItems`, `accountIcons`)
-- UI size/variant definitions: camelCase (e.g., `variants`, `sizes`)
+- Estado/props de React: camelCase (ej: `transactions`, `accounts`, `loading`)
+- Constantes: camelCase (ej: `emptyForm`, `navItems`, `accountIcons`)
+- Definiciones de tamaño/variante UI: camelCase (ej: `variants`, `sizes`)
 
-**Types:**
-- Component props: Object destructuring pattern (no explicit type definitions in JS)
-- Component configuration objects: camelCase keys (e.g., `{ to, icon, label }`)
+**Tipos:**
+- Props de componentes: patrón de desestructuración de objetos (sin definiciones de tipo explícitas en JS)
+- Objetos de configuración de componentes: claves camelCase (ej: `{ to, icon, label }`)
 
-## Code Style
+## Estilo de Código
 
-**Formatting:**
-- No explicit prettier config found, but observed patterns:
-  - 2-space indentation
-  - Single quotes for strings
-  - Implicit semicolon insertion (ESLint default)
-  - Arrow functions used consistently
+**Formato:**
+- Sin configuración de prettier explícita, pero los patrones observados son:
+  - Indentación de 2 espacios
+  - Comillas simples para strings
+  - Inserción implícita de punto y coma (por defecto de ESLint)
+  - Funciones flecha usadas de forma consistente
 
 **Linting:**
-- ESLint 9.13 with `@eslint/js` recommended config
-- Config: `eslint.config.js` (flat config format)
-- Includes: `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`
-- Key rules:
-  - React JSX runtime enabled (no React import required)
-  - `react-refresh/only-export-components` warning for default exports
-  - `jsx-no-target-blank` disabled
-  - Browser globals enabled
-  - ECMAScript 2020+ support
+- ESLint 9.13 con configuración recomendada de `@eslint/js`
+- Config: `eslint.config.js` (formato de configuración plana)
+- Incluye: `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`
+- Reglas clave:
+  - JSX runtime de React habilitado (no se requiere importar React)
+  - Advertencia `react-refresh/only-export-components` para exportaciones por defecto
+  - `jsx-no-target-blank` deshabilitado
+  - Globales del navegador habilitados
+  - Soporte ECMAScript 2020+
 
-## Import Organization
+## Organización de Imports
 
-**Order:**
-1. React/external libraries (react, react-dom, react-router-dom, zustand)
-2. Third-party UI libraries (lucide-react, recharts)
-3. Internal absolute imports using `@/` alias
+**Orden:**
+1. React/librerías externas (react, react-dom, react-router-dom, zustand)
+2. Librerías UI de terceros (lucide-react, recharts)
+3. Imports absolutos internos usando el alias `@/`
 
-**Path Aliases:**
-- `@/` → `./src/` (configured in `jsconfig.json` and `vite.config.js`)
-- Always use absolute imports with `@/` for internal code
-- Examples: `@/store/useFinanceStore`, `@/components/Layout`, `@/lib/utils`
+**Alias de Ruta:**
+- `@/` → `./src/` (configurado en `jsconfig.json` y `vite.config.js`)
+- Siempre usar imports absolutos con `@/` para código interno
+- Ejemplos: `@/store/useFinanceStore`, `@/components/Layout`, `@/lib/utils`
 
-**Barrel File Pattern:**
-- Export named exports from component files: `export function Button(...)`
-- No wildcard imports observed
+**Patrón de Archivo Barrel:**
+- Exportar named exports desde archivos de componentes: `export function Button(...)`
+- Sin imports con wildcard observados
 
-## Error Handling
+## Manejo de Errores
 
-**Patterns:**
-- Destructuring Supabase response: `const { error } = await supabase.from(...)`
-- Conditional error checking: `if (!error) { /* success */ }`
-- Return error object: `return { error }`
-- Loading state pattern: `const [saving, setSaving] = useState(false)` with setter
-- No try-catch blocks observed; Supabase errors returned as objects
-- Confirmation dialogs for destructive actions: `if (confirm('message')) { ... }`
+**Patrones:**
+- Desestructuración de respuesta Supabase: `const { error } = await supabase.from(...)`
+- Verificación condicional de error: `if (!error) { /* éxito */ }`
+- Retornar objeto de error: `return { error }`
+- Patrón de estado de carga: `const [saving, setSaving] = useState(false)` con setter
+- Sin bloques try-catch observados; los errores de Supabase se retornan como objetos
+- Diálogos de confirmación para acciones destructivas: `if (confirm('mensaje')) { ... }`
 
-**Error Communication:**
-- UI feedback via loading states (spinners, button disabled state)
-- No error toast/alert components implemented
-- Empty state messaging for lists: `"No hay movimientos."` (Spanish locale)
+**Comunicación de Errores:**
+- Retroalimentación UI vía estados de carga (spinners, estado de botón deshabilitado)
+- Sin componentes de toast/alert de error implementados
+- Mensajes de estado vacío para listas: `"No hay movimientos."` (locale en español)
 
 ## Logging
 
-**Framework:** Native `console` object
+**Framework:** Objeto nativo `console`
 
-**Patterns:**
-- No console logging detected in source code
-- Observability through React DevTools + loading/error states
-- No structured logging framework (winston, pino, etc.)
+**Patrones:**
+- Sin logging en consola detectado en el código fuente
+- Observabilidad a través de React DevTools + estados de carga/error
+- Sin framework de logging estructurado (winston, pino, etc.)
 
-## Comments
+## Comentarios
 
-**When to Comment:**
-- Minimal comments in code; clear naming preferred
-- Inline comments only for complex CSS class combinations or non-obvious logic
-- No JSDoc/TSDoc documentation found
+**Cuándo Comentar:**
+- Comentarios mínimos en el código; se prefiere nomenclatura clara
+- Comentarios inline solo para combinaciones complejas de clases CSS o lógica no obvia
+- Sin documentación JSDoc/TSDoc encontrada
 
 **JSDoc/TSDoc:**
-- Not used in this codebase
-- JavaScript files without type annotations
+- No usado en este codebase
+- Archivos JavaScript sin anotaciones de tipo
 
-## Function Design
+## Diseño de Funciones
 
-**Size:**
-- Utility functions small and focused (e.g., `formatCurrency()`, `getMonthName()`)
-- Page components and store methods larger (50-260 lines) with clear responsibility
+**Tamaño:**
+- Funciones utilitarias pequeñas y enfocadas (ej: `formatCurrency()`, `getMonthName()`)
+- Componentes de página y métodos del store más grandes (50-260 líneas) con responsabilidad clara
 
-**Parameters:**
-- Event handlers: single parameter (event object) or destructured
-- Data functions: single object parameter or destructured args
-- No required parameters documentation
+**Parámetros:**
+- Manejadores de eventos: parámetro único (objeto evento) o desestructurado
+- Funciones de datos: parámetro de objeto único o args desestructurados
+- Sin documentación de parámetros requeridos
 
-**Return Values:**
-- Components: JSX elements
-- Data functions: objects with `{ error, data }` structure (Supabase pattern)
-- Utility functions: formatted values or computed results
-- Void for side effects (form submission, deletion)
+**Valores de Retorno:**
+- Componentes: elementos JSX
+- Funciones de datos: objetos con estructura `{ error, data }` (patrón Supabase)
+- Funciones utilitarias: valores formateados o resultados computados
+- Void para efectos secundarios (envío de formulario, eliminación)
 
-## Module Design
+## Diseño de Módulos
 
 **Exports:**
-- Named exports preferred for utilities: `export function cn(...)`
-- Default exports for components: `export default function Dashboard()`
-- Store exports as named constant: `export const useFinanceStore = create(...)`
+- Named exports preferidos para utilidades: `export function cn(...)`
+- Default exports para componentes: `export default function Dashboard()`
+- Store exportado como constante nombrada: `export const useFinanceStore = create(...)`
 
-**Barrel Files:**
-- Not used; direct imports from component files
-- Example: `import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'`
-- UI components grouped by purpose (all in `ui/` directory)
+**Archivos Barrel:**
+- No usados; imports directos desde archivos de componentes
+- Ejemplo: `import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'`
+- Componentes UI agrupados por propósito (todos en el directorio `ui/`)
 
-## Component Patterns
+## Patrones de Componentes
 
-**Functional Components:**
-- All components use function declaration or arrow function
-- React hooks used: `useEffect`, `useMemo`, `useState`
-- No class components
+**Componentes Funcionales:**
+- Todos los componentes usan declaración de función o función flecha
+- Hooks de React usados: `useEffect`, `useMemo`, `useState`
+- Sin componentes de clase
 
-**State Management:**
-- Zustand store (`useFinanceStore`) for app state
-- Local state with `useState` for UI state (form, dialog open, filter, search)
-- `useMemo` for expensive computations (monthly aggregations, chart data)
+**Gestión de Estado:**
+- Store Zustand (`useFinanceStore`) para estado de la app
+- Estado local con `useState` para estado UI (formulario, diálogo abierto, filtro, búsqueda)
+- `useMemo` para cálculos costosos (agregaciones mensuales, datos de gráficos)
 
-**Data Fetching:**
-- `useEffect` with empty dependency array for initial fetch
-- Store method `fetchAll()` called on mount
-- No loading race condition protection
+**Obtención de Datos:**
+- `useEffect` con array de dependencias vacío para fetch inicial
+- Método `fetchAll()` del store llamado en el mount
+- Sin protección contra condiciones de carrera de carga
 
-**Styling:**
-- Tailwind CSS with custom class names (e.g., `neu-card`, `bubble-glass`, `glow-white`)
-- Utility function `cn()` for conditional class merging (uses `clsx` + `tailwind-merge`)
-- Inline styles for custom fonts and CSS gradients
+**Estilos:**
+- Tailwind CSS con nombres de clase custom (ej: `neu-card`, `bubble-glass`, `glow-white`)
+- Función utilitaria `cn()` para combinación condicional de clases (usa `clsx` + `tailwind-merge`)
+- Estilos inline para fuentes personalizadas y gradientes CSS
 
 ---
 
-*Convention analysis: 2026-04-05*
+*Análisis de convenciones: 2026-04-05*

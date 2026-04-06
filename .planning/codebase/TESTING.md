@@ -1,96 +1,96 @@
-# Testing Patterns
+# Patrones de Testing
 
-**Analysis Date:** 2026-04-05
+**Fecha de Análisis:** 2026-04-05
 
-## Test Framework
+## Framework de Testing
 
 **Runner:**
-- Not detected - no test runner configured
-- Package.json scripts contain only: `dev`, `build`, `lint`, `preview`
+- No detectado - sin test runner configurado
+- Los scripts de package.json contienen solo: `dev`, `build`, `lint`, `preview`
 
-**Assertion Library:**
-- Not detected
+**Librería de Aserciones:**
+- No detectada
 
-**Run Commands:**
+**Comandos de Ejecución:**
 ```bash
-npm run lint              # Run ESLint
-npm run dev              # Development server
-npm run build            # Production build
-npm run preview          # Preview built app
+npm run lint              # Ejecutar ESLint
+npm run dev              # Servidor de desarrollo
+npm run build            # Build de producción
+npm run preview          # Previsualizar la app compilada
 ```
 
-## Test File Organization
+## Organización de Archivos de Test
 
-**Location:**
-- No test files found in source directory
-- Only Node modules contain test files
+**Ubicación:**
+- Sin archivos de test en el directorio fuente
+- Solo los node_modules contienen archivos de test
 
-**Naming:**
-- N/A - testing not implemented
+**Nomenclatura:**
+- N/A - testing no implementado
 
-**Structure:**
-- N/A - no test files present
+**Estructura:**
+- N/A - sin archivos de test presentes
 
-## Test Structure
+## Estructura de Tests
 
-**Suite Organization:**
-- N/A - no test framework configured
+**Organización de Suites:**
+- N/A - sin framework de testing configurado
 
-**Patterns:**
+**Patrones:**
 - N/A
 
 ## Mocking
 
-**Framework:** Not applicable
+**Framework:** No aplica
 
-**Patterns:**
-- N/A - no test suite
+**Patrones:**
+- N/A - sin suite de tests
 
-**What to Mock:**
-- Supabase client (`@supabase/supabase-js`) would be mocked in unit tests
-- Store state would need mock implementation for component tests
-- useFinanceStore methods (`fetchAll`, `addTransaction`, `deleteTransaction`, etc.)
+**Qué Mockear:**
+- El cliente Supabase (`@supabase/supabase-js`) se mockearía en tests unitarios
+- El estado del store necesitaría implementación mock para tests de componentes
+- Métodos de useFinanceStore (`fetchAll`, `addTransaction`, `deleteTransaction`, etc.)
 
-**What NOT to Mock:**
-- Utility functions like `formatCurrency()`, `cn()` should be tested directly
-- Calculation logic in `Dashboard.jsx` (useMemo calculations)
+**Qué NO Mockear:**
+- Funciones utilitarias como `formatCurrency()`, `cn()` deben testearse directamente
+- Lógica de cálculo en `Dashboard.jsx` (cálculos de useMemo)
 
-## Fixtures and Factories
+## Fixtures y Factories
 
-**Test Data:**
-- N/A - no test patterns established
+**Datos de Test:**
+- N/A - sin patrones de test establecidos
 
-**Location:**
+**Ubicación:**
 - N/A
 
-## Coverage
+## Cobertura
 
-**Requirements:** Not enforced - no configuration
+**Requisitos:** No aplicados - sin configuración
 
-**View Coverage:**
+**Ver Cobertura:**
 - N/A
 
-## Test Types
+## Tipos de Tests
 
-**Unit Tests:**
-- Not implemented
-- Candidates: utility functions (`formatCurrency`, `cn`, `getMonthName`, `getAccountStats`)
+**Tests Unitarios:**
+- No implementados
+- Candidatos: funciones utilitarias (`formatCurrency`, `cn`, `getMonthName`, `getAccountStats`)
 
-**Integration Tests:**
-- Not implemented
-- Would test: Zustand store with Supabase, form submission, data flow
+**Tests de Integración:**
+- No implementados
+- Probarían: Store Zustand con Supabase, envío de formularios, flujo de datos
 
-**E2E Tests:**
-- Not implemented
-- Framework candidates: Cypress, Playwright
-- Scenarios: user flows (add transaction, delete transaction, view reports)
+**Tests E2E:**
+- No implementados
+- Frameworks candidatos: Cypress, Playwright
+- Escenarios: flujos de usuario (agregar transacción, eliminar transacción, ver reportes)
 
-## Common Test Patterns to Establish
+## Patrones de Test Comunes a Establecer
 
-**For Utility Functions:**
+**Para Funciones Utilitarias:**
 ```javascript
-// Example: formatCurrency testing
-// Should handle: positive/negative numbers, zero, decimal precision (ARS locale)
+// Ejemplo: testing de formatCurrency
+// Debe manejar: números positivos/negativos, cero, precisión decimal (locale ARS)
 function testFormatCurrency() {
   assert.equal(formatCurrency(1000), '$1.000')
   assert.equal(formatCurrency(-500), '-$500')
@@ -98,68 +98,68 @@ function testFormatCurrency() {
 }
 ```
 
-**For Store Methods:**
+**Para Métodos del Store:**
 ```javascript
-// Pattern: Mock Supabase responses
-// Test structure: arrange (setup mock), act (call store), assert (check state)
-// Example: test that fetchAll sets loading state and updates transactions
+// Patrón: Mockear respuestas de Supabase
+// Estructura del test: arrange (configurar mock), act (llamar store), assert (verificar estado)
+// Ejemplo: testear que fetchAll establece el estado de carga y actualiza transactions
 ```
 
-**For React Components:**
+**Para Componentes React:**
 ```javascript
-// Pattern: Render with mock store provider
-// Test: form submission with valid/invalid data
-// Test: empty states, loading states, error states
-// Test: user interactions (click, input change, form submission)
+// Patrón: Renderizar con proveedor de store mock
+// Test: envío de formulario con datos válidos/inválidos
+// Test: estados vacíos, estados de carga, estados de error
+// Test: interacciones de usuario (clic, cambio de input, envío de formulario)
 ```
 
-**For Async Operations:**
+**Para Operaciones Asíncronas:**
 ```javascript
-// Pattern: Handle promise-based operations
-// Current code uses: async/await with error object destructuring
-// Example: test that addTransaction refreshes list on success
+// Patrón: Manejar operaciones basadas en promesas
+// El código actual usa: async/await con desestructuración de objeto de error
+// Ejemplo: testear que addTransaction refresca la lista en caso de éxito
 ```
 
-## Testing Gaps
+## Brechas de Testing
 
-**Critical Areas Without Coverage:**
-- Zustand store (`useFinanceStore.js`): fetching, state updates, error handling
-- Form submission in `Transactions.jsx`: validation, data transformation, error cases
-- Data calculations in `Dashboard.jsx`: monthly aggregations, filtering logic
-- Account statistics in `Accounts.jsx`: transaction filtering and summation
-- Date/locale handling: `formatCurrency()`, `getMonthName()`, date formatting
+**Áreas Críticas Sin Cobertura:**
+- Store Zustand (`useFinanceStore.js`): obtención de datos, actualizaciones de estado, manejo de errores
+- Envío de formulario en `Transactions.jsx`: validación, transformación de datos, casos de error
+- Cálculos de datos en `Dashboard.jsx`: agregaciones mensuales, lógica de filtrado
+- Estadísticas de cuentas en `Accounts.jsx`: filtrado de transacciones y suma
+- Manejo de fecha/locale: `formatCurrency()`, `getMonthName()`, formateo de fechas
 
-**Medium Priority:**
-- Navigation and routing (`Layout.jsx`, `App.jsx`)
-- UI component variants and states (`Button.jsx`, `Input.jsx`, `Dialog.jsx`)
-- Conditional rendering and edge cases
+**Prioridad Media:**
+- Navegación y enrutamiento (`Layout.jsx`, `App.jsx`)
+- Variantes y estados de componentes UI (`Button.jsx`, `Input.jsx`, `Dialog.jsx`)
+- Renderizado condicional y casos borde
 
-**Low Priority:**
-- Styling and visual regression (would need visual testing tool)
-- Responsive behavior (would need device testing)
+**Prioridad Baja:**
+- Estilos y regresión visual (requeriría herramienta de testing visual)
+- Comportamiento responsivo (requeriría testing en dispositivos)
 
-## Recommended Testing Setup
+## Configuración de Testing Recomendada
 
-**Phase 1: Unit Testing Foundation**
-- Install: `vitest` (faster than Jest for Vite projects)
-- Test utilities first: `formatCurrency()`, `getMonthName()`, `cn()`
-- Create test directory: `src/__tests__/`
+**Fase 1: Base de Tests Unitarios**
+- Instalar: `vitest` (más rápido que Jest para proyectos Vite)
+- Testear utilidades primero: `formatCurrency()`, `getMonthName()`, `cn()`
+- Crear directorio de tests: `src/__tests__/`
 
-**Phase 2: Store Testing**
-- Mock Supabase client
-- Test store methods: `fetchAll()`, `addTransaction()`, `deleteTransaction()`, `updateAccountBalance()`
-- Test loading/error states
+**Fase 2: Testing del Store**
+- Mockear el cliente Supabase
+- Testear métodos del store: `fetchAll()`, `addTransaction()`, `deleteTransaction()`, `updateAccountBalance()`
+- Testear estados de carga/error
 
-**Phase 3: Component Testing**
-- Install: `@testing-library/react`, `@testing-library/user-event`
-- Test page components: `Dashboard`, `Transactions`, `Accounts`
-- Focus on: user interactions, conditional rendering, data display
+**Fase 3: Testing de Componentes**
+- Instalar: `@testing-library/react`, `@testing-library/user-event`
+- Testear componentes de página: `Dashboard`, `Transactions`, `Accounts`
+- Foco en: interacciones de usuario, renderizado condicional, visualización de datos
 
-**Phase 4: Integration Testing**
-- Test complete user flows
-- Example: add transaction → store updates → UI reflects change
-- Test with real Supabase instance (separate test DB)
+**Fase 4: Testing de Integración**
+- Testear flujos de usuario completos
+- Ejemplo: agregar transacción → store se actualiza → UI refleja el cambio
+- Testear con instancia real de Supabase (DB de test separada)
 
 ---
 
-*Testing analysis: 2026-04-05*
+*Análisis de testing: 2026-04-05*

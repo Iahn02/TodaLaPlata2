@@ -1,102 +1,102 @@
-# Technology Stack
+# Stack Tecnológico
 
-**Analysis Date:** 2026-04-05
+**Fecha de Análisis:** 2026-04-05
 
-## Languages
+## Lenguajes
 
-**Primary:**
-- JavaScript (JSX) - React components and application logic
-- CSS - Styling with Tailwind CSS utility-first framework
+**Principal:**
+- JavaScript (JSX) - Componentes React y lógica de la aplicación
+- CSS - Estilos con el framework utilitario Tailwind CSS
 
 ## Runtime
 
-**Environment:**
-- Node.js (version unspecified in `.nvmrc` or configuration)
+**Entorno:**
+- Node.js (versión no especificada en `.nvmrc` ni en la configuración)
 
-**Package Manager:**
+**Gestor de Paquetes:**
 - npm (Node Package Manager)
-- Lockfile: `package-lock.json` (present)
+- Lockfile: `package-lock.json` (presente)
 
 ## Frameworks
 
 **Core:**
-- React 18.3.1 - UI library and component framework
-- React Router DOM 6.30.3 - Client-side routing and navigation
-- Vite 5.4.10 - Build tool and development server
+- React 18.3.1 - Librería UI y framework de componentes
+- React Router DOM 6.30.3 - Enrutamiento del lado del cliente y navegación
+- Vite 5.4.10 - Herramienta de build y servidor de desarrollo
 
-**UI & Styling:**
-- Tailwind CSS 3.4.19 - Utility-first CSS framework
-- PostCSS 8.5.8 - CSS transformation with autoprefixer plugin
-- Autoprefixer 10.4.27 - Vendor prefix automation
-- Class Variance Authority 0.7.1 - Component variant management
-- Tailwind Merge 3.5.0 - Merging Tailwind CSS classes
-- clsx 2.1.1 - Conditional CSS class utilities
+**UI y Estilos:**
+- Tailwind CSS 3.4.19 - Framework CSS utilitario
+- PostCSS 8.5.8 - Transformación CSS con plugin autoprefixer
+- Autoprefixer 10.4.27 - Automatización de prefijos de vendor
+- Class Variance Authority 0.7.1 - Gestión de variantes de componentes
+- Tailwind Merge 3.5.0 - Combinación de clases Tailwind CSS
+- clsx 2.1.1 - Utilidades para clases CSS condicionales
 
-**Icons:**
-- Lucide React 1.7.0 - SVG icon library
+**Íconos:**
+- Lucide React 1.7.0 - Librería de íconos SVG
 
-**Data Visualization:**
-- Recharts 2.15.4 - React charting library for financial analytics
+**Visualización de Datos:**
+- Recharts 2.15.4 - Librería de gráficos React para análisis financiero
 
 **Testing:**
-- None detected
+- No detectado
 
 **Build/Dev:**
-- @vitejs/plugin-react 4.3.3 - React Fast Refresh support for Vite
-- Vite Plugin PWA 0.20.5 - Progressive Web App support
-- ESLint 9.13.0 - JavaScript linting
-- @eslint/js 9.13.0 - ESLint JS config
-- eslint-plugin-react 7.37.2 - React linting rules
-- eslint-plugin-react-hooks 5.0.0 - React hooks linting
-- eslint-plugin-react-refresh 0.4.14 - Fast Refresh linting
-- globals 15.11.0 - Global variables for different environments
+- @vitejs/plugin-react 4.3.3 - Soporte React Fast Refresh para Vite
+- Vite Plugin PWA 0.20.5 - Soporte para Progressive Web App
+- ESLint 9.13.0 - Linting de JavaScript
+- @eslint/js 9.13.0 - Config ESLint JS
+- eslint-plugin-react 7.37.2 - Reglas de linting para React
+- eslint-plugin-react-hooks 5.0.0 - Linting de hooks de React
+- eslint-plugin-react-refresh 0.4.14 - Linting de Fast Refresh
+- globals 15.11.0 - Variables globales para diferentes entornos
 
-## Key Dependencies
+## Dependencias Clave
 
-**Critical:**
-- @supabase/supabase-js 2.101.1 - Supabase SDK for database and API access. Core data persistence.
+**Críticas:**
+- @supabase/supabase-js 2.101.1 - SDK de Supabase para acceso a base de datos y API. Persistencia central de datos.
 
-**Infrastructure:**
-- Zustand 4.5.7 - Lightweight state management library for application state
+**Infraestructura:**
+- Zustand 4.5.7 - Librería de gestión de estado liviana para el estado de la aplicación
 
-## Configuration
+## Configuración
 
-**Environment:**
-- Vite environment variables via `import.meta.env`
-- Required variables configured in `.env` (not committed)
-- Example configuration in `.env.example`:
-  - `VITE_SUPABASE_URL` - Supabase project URL
-  - `VITE_SUPABASE_ANON_KEY` - Supabase public anonymous key
+**Entorno:**
+- Variables de entorno de Vite vía `import.meta.env`
+- Variables requeridas configuradas en `.env` (no commiteado)
+- Configuración de ejemplo en `.env.example`:
+  - `VITE_SUPABASE_URL` - URL del proyecto Supabase
+  - `VITE_SUPABASE_ANON_KEY` - Clave anónima pública de Supabase
 
 **Build:**
-- `vite.config.js` - Vite bundler configuration with React plugin, PWA plugin, and path alias (`@` → `./src`)
-- `tailwind.config.js` - Tailwind CSS theme customization with CSS variables for colors
-- `postcss.config.js` - PostCSS plugin configuration (Tailwind + Autoprefixer)
-- `eslint.config.js` - ESLint configuration for JS/JSX files with React and hooks rules
-- `jsconfig.json` - JavaScript path alias configuration
+- `vite.config.js` - Configuración del bundler Vite con plugin React, plugin PWA y alias de ruta (`@` → `./src`)
+- `tailwind.config.js` - Personalización del tema Tailwind CSS con variables CSS para colores
+- `postcss.config.js` - Configuración de plugins PostCSS (Tailwind + Autoprefixer)
+- `eslint.config.js` - Configuración ESLint para archivos JS/JSX con reglas de React y hooks
+- `jsconfig.json` - Configuración de alias de ruta de JavaScript
 
-## Platform Requirements
+## Requisitos de Plataforma
 
-**Development:**
-- Node.js with npm
-- Modern browser with ES2020+ support
-- Git for version control
+**Desarrollo:**
+- Node.js con npm
+- Navegador moderno con soporte ES2020+
+- Git para control de versiones
 
-**Production:**
-- Static hosting (SPA - Single Page Application)
-- Suitable for platforms: Vercel, Netlify, GitHub Pages, AWS S3 + CloudFront, or any static web host
-- PWA support for offline capability and installability
-- HTTPS required for Supabase connectivity
+**Producción:**
+- Hosting estático (SPA - Single Page Application)
+- Plataformas compatibles: Vercel, Netlify, GitHub Pages, AWS S3 + CloudFront, o cualquier hosting web estático
+- Soporte PWA para capacidad offline e instalabilidad
+- HTTPS requerido para conectividad con Supabase
 
-## Package Scripts
+## Scripts del Paquete
 
 ```bash
-npm run dev      # Start Vite development server (http://localhost:5173)
-npm run build    # Build for production to dist/ directory
-npm run lint     # Run ESLint on all files
-npm run preview  # Preview production build locally
+npm run dev      # Iniciar servidor de desarrollo Vite (http://localhost:5173)
+npm run build    # Compilar para producción en el directorio dist/
+npm run lint     # Ejecutar ESLint en todos los archivos
+npm run preview  # Previsualizar el build de producción localmente
 ```
 
 ---
 
-*Stack analysis: 2026-04-05*
+*Análisis del stack: 2026-04-05*
