@@ -18,10 +18,11 @@ Cada usuario puede ver y controlar en tiempo real en qué está gastando su plat
 - ✓ Listado de cuentas con estadísticas básicas — existing
 - ✓ Diseño neumórfico responsivo (mobile bottom nav + desktop sidebar) — existing
 - ✓ Configuración PWA básica — existing
+- ✓ Login con Google OAuth (Supabase Auth infraestructura) — existing
 
 ### Active
 
-- [ ] Usuario puede registrarse e iniciar sesión con email/password
+- [ ] Usuario puede registrarse e iniciar sesión con email/password (Google OAuth ya existe)
 - [ ] Cada usuario ve únicamente sus propios datos (aislamiento por user_id)
 - [ ] Usuario puede crear, editar y eliminar cuentas bancarias (nombre, tipo, moneda CLP/USD)
 - [ ] Usuario puede crear, editar y eliminar categorías personalizadas (ingreso/gasto)
@@ -43,7 +44,8 @@ Cada usuario puede ver y controlar en tiempo real en qué está gastando su plat
 ## Context
 
 - Stack existente: React + Vite, Zustand, Supabase (JS SDK), Tailwind CSS, Recharts, vite-plugin-pwa
-- Supabase ya configurado como backend; Auth de Supabase es el camino natural para login
+- Supabase Auth ya está configurado y funcional con Google OAuth (AuthProvider en src/hooks/useAuth.jsx)
+- Phase 1 solo necesita agregar email/password a la infraestructura existente de Supabase Auth
 - La app usa diseño neumórfico custom definido en `src/index.css` — mantener consistencia visual
 - Monedas: CLP (peso chileno) y USD — el formateo de moneda debe manejar ambas
 - Los datos actuales en Supabase son seed data; al agregar auth, las tablas necesitan columna `user_id`
@@ -67,4 +69,4 @@ Cada usuario puede ver y controlar en tiempo real en qué está gastando su plat
 | CLP + USD sin conversión automática | Simplicidad en v1; usuario ingresa montos en la moneda de la cuenta | — Pending |
 
 ---
-*Last updated: 2026-04-06 after initialization*
+*Last updated: 2026-04-06 after auth discovery (Google OAuth already exists)*
