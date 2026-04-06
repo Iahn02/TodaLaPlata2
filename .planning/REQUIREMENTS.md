@@ -129,8 +129,63 @@
 
 ## Traceability
 
-Será llenada después de crear el roadmap.
+| Requirement | Phase | Category | Status |
+|-------------|-------|----------|--------|
+| AUTH-01 | 1 | Authentication & Security | Pending |
+| AUTH-02 | 1 | Authentication & Security | Pending |
+| AUTH-03 | 1 | Authentication & Security | Pending |
+| AUTH-04 | 1 | Authentication & Security | Pending |
+| AUTH-05 | 2 | Authentication & Security | Pending |
+| AUTH-06 | 2 | Authentication & Security | Pending |
+| AUTH-07 | 2 | Authentication & Security | Pending |
+| AUTH-08 | 2 | Authentication & Security | Pending |
+| ACCT-01 | 3 | Account Management | Pending |
+| ACCT-02 | 3 | Account Management | Pending |
+| ACCT-03 | 3 | Account Management | Pending |
+| ACCT-04 | 3 | Account Management | Pending |
+| ACCT-05 | 2 | Account Management | Pending |
+| ACCT-06 | 3 | Account Management | Pending |
+| CAT-01 | 4 | Category Management | Pending |
+| CAT-02 | 4 | Category Management | Pending |
+| CAT-03 | 4 | Category Management | Pending |
+| CAT-04 | 4 | Category Management | Pending |
+| CAT-05 | 4 | Category Management | Pending |
+| CAT-06 | 4 | Category Management | Pending |
+| TXN-01 | 5 | Transaction Management | Pending |
+| TXN-02 | 5 | Transaction Management | Pending |
+| TXN-03 | 5 | Transaction Management | Pending |
+| TXN-04 | 5 | Transaction Management | Pending |
+| TXN-05 | 7 | Transaction Management | Pending |
+| TXN-06 | 7 | Transaction Management | Pending |
+| TXN-07 | 7 | Transaction Management | Pending |
+| TXN-08 | 5 | Transaction Management | Pending |
+| DASH-01 | 8 | Dashboard & Reporting | Pending |
+| DASH-02 | 8 | Dashboard & Reporting | Pending |
+| DASH-03 | 8 | Dashboard & Reporting | Pending |
+| DASH-04 | 8 | Dashboard & Reporting | Pending |
+| DASH-05 | 9 | Dashboard & Reporting | Pending |
+| VAL-01 | 6 | Form Validation & Error Handling | Pending |
+| VAL-02 | 6 | Form Validation & Error Handling | Pending |
+| VAL-03 | 6 | Form Validation & Error Handling | Pending |
+| VAL-04 | 6 | Form Validation & Error Handling | Pending |
+| VAL-05 | 6 | Form Validation & Error Handling | Pending |
+| VAL-06 | 6 | Form Validation & Error Handling | Pending |
+| ERR-01 | 6 | Form Validation & Error Handling | Pending |
+| ERR-02 | 6 | Form Validation & Error Handling | Pending |
+| ERR-03 | 6 | Form Validation & Error Handling | Pending |
+| ERR-04 | 6 | Form Validation & Error Handling | Pending |
+| PERF-01 | 9 | Performance & UX | Pending |
+| PERF-02 | 9 | Performance & UX | Pending |
+| PERF-03 | 9 | Performance & UX | Pending |
+| PERF-04 | 9 | Performance & UX | Pending |
+| CURR-01 | 9 | Multi-Currency Support | Pending |
+| CURR-02 | 9 | Multi-Currency Support | Pending |
+| CURR-03 | 9 | Multi-Currency Support | Pending |
+| CURR-04 | 9 | Multi-Currency Support | Pending |
+
+**Summary**: 57/57 v1 requirements mapped to phases 1-9
 
 ---
+
 *Requirements defined: 2026-04-06*
-*Last updated: 2026-04-06 after initial definition*
+*Last updated: 2026-04-06 after roadmap creation*
