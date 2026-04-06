@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 10% 25%;
+    --foreground: 0 0% 88%;
+    --card: 228 9% 27%;
+    --card-foreground: 0 0% 88%;
+    --popover: 228 10% 21%;
+    --popover-foreground: 0 0% 88%;
+    --primary: 0 0% 88%;
+    --primary-foreground: 228 10% 15%;
+    --secondary: 228 8% 33%;
+    --secondary-foreground: 0 0% 82%;
+    --muted: 228 8% 30%;
+    --muted-foreground: 0 0% 52%;
+    --accent: 228 8% 33%;
+    --accent-foreground: 0 0% 88%;
+    --destructive: 0 65% 58%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 228 8% 33%;
+    --input: 228 8% 28%;
+    --ring: 0 0% 65%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html, body, #root {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #3a3d47;
+    color: rgba(255, 255, 255, 0.88);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+  }
+}
+
+@layer utilities {
+  /* === Neumorphic Cards === */
+  .neu-card {
+    background: #42464f;
+    border-radius: 1.25rem;
+    box-shadow:
+      6px 6px 14px rgba(0, 0, 0, 0.45),
+      -4px -4px 10px rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .neu-card-sm {
+    background: #42464f;
+    border-radius: 1rem;
+    box-shadow:
+      4px 4px 10px rgba(0, 0, 0, 0.4),
+      -3px -3px 7px rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* === Neumorphic Inset (inputs, pressed) === */
+  .neu-inset {
+    background: #33363e;
+    border-radius: 0.75rem;
+    box-shadow:
+      inset 4px 4px 10px rgba(0, 0, 0, 0.45),
+      inset -3px -3px 7px rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.25);
+  }
+
+  /* === Glass Bubble (active states) === */
+  .bubble-glass {
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  }
+
+  /* === Nav Glass === */
+  .glass-nav {
+    background: rgba(40, 43, 51, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  /* === Legacy glass (for dialog/tooltips) === */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: #3d4049;
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      8px 8px 20px rgba(0, 0, 0, 0.5),
+      -4px -4px 12px rgba(255, 255, 255, 0.06);
+  }
+
+  /* === Neu pill (nav track) === */
+  .neu-pill {
+    background: #2e3039;
+    border-radius: 9999px;
+    box-shadow:
+      inset 3px 3px 8px rgba(0, 0, 0, 0.5),
+      inset -2px -2px 5px rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+  }
+
+  /* === Income / Expense glows === */
+  .glow-green {
+    box-shadow: 0 0 28px rgba(74, 222, 128, 0.12);
+  }
+  .glow-red {
+    box-shadow: 0 0 28px rgba(248, 113, 113, 0.12);
+  }
+  .glow-white {
+    box-shadow: 0 0 32px rgba(255, 255, 255, 0.08), 0 0 64px rgba(255, 255, 255, 0.03);
+  }
+
+  /* === Background orb === */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 4px; }
+
+/* Input date color fix */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.4);
+}
+
+/* Select option bg */
+select option {
+  background: #2e3039;
+  color: rgba(255, 255, 255, 0.88);
+}
